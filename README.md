@@ -1,17 +1,17 @@
 # CIC-IDS exploration and real-time flow extraction
 
-The single-file submission is `main.ipynb`. It contains the Task 1 dataset inventory, Task 2 feature feasibility comparison and platform schemas, the Task 3 Scapy capture and flow CSV implementation, and Task 4 platform-specific preprocessing in notebook cells. The source dataset is not modified.
+The single-file submission is `main.ipynb`. It contains Tasks 1–5: dataset inspection, feature schemas, Scapy flow extraction, platform-specific preprocessing, and PyTorch training for six models. The source dataset is not modified.
 
 ## Files
 
-- `main.ipynb` is the runnable notebook, organized with Markdown explanations, design notes, and conclusions around separate code cells for Tasks 1 and 2.
-- `main.py` contains the Task 1 and Task 2 notebook code split into numbered Jupyter cells using `# %%` markers.
-- `requirement.txt` lists the Python packages required for these Task 1 cells.
+- `main.ipynb` is the complete notebook submission, with explanations in Markdown cells and implementations in code cells.
+- `main.py` is a legacy copy of the Task 1 and Task 2 code; it is not needed to run or submit the notebook.
+- `requirement.txt` lists the notebook's Python dependencies, including PyTorch for Task 5.
 - `Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv` is the expected extracted dataset filename. The loader can also read the CSV directly from its ZIP archive.
 
 ## Run in Jupyter by copy and paste
 
-1. Put `main.py` and the extracted CSV in the same folder as your notebook, or keep the ZIP there and change `DATA_PATH` in Cell 1 to the ZIP filename.
+1. Put the extracted CSV in the notebook's working directory, or change `DATA_PATH` in the first code cell to the ZIP filename.
 2. Install packages in a notebook cell:
 
    ```python
@@ -24,9 +24,8 @@ The single-file submission is `main.ipynb`. It contains the Task 1 dataset inven
    %pip install pandas ipython scapy
    ```
 
-3. Open `main.py` in a text editor and copy each section marked `# %% [Cell N]` into a separate Jupyter code cell, in order. The `# %%` lines are explanatory markers; they can stay in the cell as comments.
-4. Run the cells sequentially. Cell 1 sets the path, Cell 2 loads the data, and subsequent cells inspect and document it.
-5. Review the generated feature table. The script reports the observed column names and types; its semantic descriptions should be checked against the CICFlowMeter documentation, especially the exporter-specific formulas and units marked for review.
+3. Open `main.ipynb` and run the cells from top to bottom. Task 3 packet capture is opt-in; Task 5 trains the six models and saves their checkpoints in `models/`.
+4. Review the generated dataset tables, preprocessing summaries, tuning results, validation curves, and saved checkpoints. Verify field meanings and exporter-specific formulas against the CICFlowMeter documentation before using live data for inference.
 
 ## How to document your code in the README
 
